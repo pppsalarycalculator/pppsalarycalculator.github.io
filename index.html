@@ -20,7 +20,7 @@ select,input{width:100%;padding:14px;border:1px solid var(--border);border-radiu
 .dropdown-option:hover,.dropdown-option.active{background:#eff6ff}.dropdown-option span{color:var(--muted);font-weight:700}.dropdown-empty{padding:14px;color:var(--muted)}
 button{width:100%;margin-top:18px;padding:16px;border:0;border-radius:16px;background:var(--blue);color:#fff;font-size:18px;font-weight:800;cursor:pointer}
 .result{background:#eff6ff;border:1px solid #bfdbfe;border-radius:18px;padding:20px;margin-top:20px}.result strong{font-size:30px;color:var(--navy)}
-.small{color:var(--muted);line-height:1.6}.formula{background:#f8fafc;border:1px dashed #93c5fd;border-radius:16px;padding:16px;font-weight:700}
+.small{color:var(--muted);line-height:1.6}.card p,.card li{line-height:1.75}.card h2{color:var(--navy);line-height:1.25}.card h3{color:#123a7d;margin-top:26px}table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}th{background:var(--navy);color:#fff;text-align:left}th,td{padding:11px;border:1px solid var(--border);vertical-align:top}tbody tr:nth-child(even){background:#f4f8ff}.table-wrap{overflow-x:auto}.chart-row{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;margin:10px 0}.chart-label{font-weight:700}.chart-track{height:22px;background:#e2e8f0;border-radius:999px;overflow:hidden}.chart-bar{height:100%;background:linear-gradient(90deg,#123a7d,var(--blue));border-radius:999px}.chart-value{text-align:right;font-weight:800;color:var(--navy)}@media(max-width:640px){.chart-row{grid-template-columns:105px 1fr 70px;font-size:14px}th,td{padding:9px}}.formula{background:#f8fafc;border:1px dashed #93c5fd;border-radius:16px;padding:16px;font-weight:700}
 @media(max-width:640px){.grid{grid-template-columns:1fr}.hero,.card{padding:20px}}
 </style>
 </head>
@@ -67,6 +67,310 @@ button{width:100%;margin-top:18px;padding:16px;border:0;border-radius:16px;backg
 <p class="small">Factors load from the World Bank API indicator PA.NUS.PRVT.PP, PPP conversion factor for household final consumption. If the API is unavailable, selected-country fallback factors are used. PPP is a national average. London is not equal to a small UK town, and Mumbai is not equal to Buldhana. Always check rent, tax, health cost, school fees and savings before accepting a foreign offer.</p>
 <p class="small">Education only. Not financial advice.</p>
 </section>
+<!-- PPP-INFO-START -->
+<section class="card">
+<h2>PPP Salary Guide: Read the Offer Like a Local Budget</h2>
+<p>A foreign salary can look large only because the currency unit is different. A smaller-looking salary can also support a stronger daily life when rent, transport, food, school, healthcare, and local services cost less. Purchasing power parity, usually shortened to PPP, helps compare that local buying strength. It does not predict a bank balance, and it does not replace a real monthly budget. Its best use is as a first filter: it tells you whether an offer deserves deeper checking or whether the headline number is hiding a lifestyle cut.</p>
+<p>This guide explains PPP from the salary side. It covers the basket behind the factor, why city choice can break a national average, how taxes and savings change the answer, how remote workers should use PPP without abusing it, and how to build a simple offer scorecard. The calculator above loads World Bank factors. The examples below use round numbers so the method stays visible even when a factor changes in a later data release.</p>
+<h3>Contents</h3>
+<ul>
+<li>What the PPP factor really means</li>
+<li>Exchange rate, PPP rate, and international dollars</li>
+<li>Salary bands and reverse calculation</li>
+<li>City, rent, tax, family, and savings adjustments</li>
+<li>Remote work, freelancing, students, and migration</li>
+<li>Charts, comparison tables, mistakes, glossary, and FAQ</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>What the PPP Factor Really Means</h2>
+<p>A PPP conversion factor is expressed in local currency units per international dollar. If a country factor is 20, then 20 local currency units buy roughly the same household basket that one international dollar buys in the reference system. The factor is not a market price for currency. Nobody can walk into a bank and exchange money at the PPP factor. It is a statistical bridge between price levels.</p>
+<p>Think of two shopping baskets. Each basket contains food, housing services, transport, clothing, communication, health, education, recreation, and other household spending. The items are not identical in every country because people eat different food, use different transport, and live in different housing types. Statisticians still need comparable categories, so they price representative products and services, group them, weight them by spending importance, and combine the results into an overall conversion factor.</p>
+<p>That weighting matters. A cheap item that households rarely buy should not move the national factor as much as rent or food. A costly service used every week matters more. This is why PPP is stronger than a single-product comparison. One burger, one coffee, or one apartment can start a conversation, but none of them represents a full household budget.</p>
+<h3>Tradable and non-tradable prices</h3>
+<p>Some goods move across borders easily. Phones, laptops, cars, fuel products, and many manufactured items face global competition, shipping costs, taxes, and local margins. Their prices can still differ, but trade pulls them toward international levels. Other services are mostly local: haircuts, domestic help, local transport, restaurant service, repairs, childcare, and rent. These prices depend heavily on local wages and property markets.</p>
+<p>This split explains a common migration surprise. A person may find electronics similarly priced abroad, yet rent and services consume much more of the salary. Another person may earn less abroad in exchange-rate terms but save more because housing and daily services are cheaper. PPP tries to capture the whole basket, including the local services that exchange rates often miss.</p>
+<h3>Why richer countries often look expensive</h3>
+<p>When productivity and wages rise in export industries, employers in local services also need to pay more to retain workers. A barber, driver, nurse, teacher, or repair technician cannot be imported as easily as a phone. Higher local wages raise service prices. Economists often discuss this pattern through the Balassa-Samuelson effect and the Penn effect. For salary comparison, the practical point is simple: a high nominal salary in a high-price country may buy less local service than the exchange rate suggests.</p>
+</section>
+
+<section class="card">
+<h2>Exchange Rate, PPP Rate, and International Dollars</h2>
+<table>
+<thead><tr><th>Measure</th><th>Question it answers</th><th>Best use</th><th>Main weakness</th></tr></thead>
+<tbody>
+<tr><td>Market exchange rate</td><td>How much foreign currency will the bank give?</td><td>Travel, imports, remittance, foreign payments</td><td>Ignores local rent and service prices</td></tr>
+<tr><td>PPP factor</td><td>How much local currency buys a comparable household basket?</td><td>Salary and living-standard comparison</td><td>National average, not a city quote</td></tr>
+<tr><td>International dollar</td><td>What is the amount in common buying-power units?</td><td>Comparing amounts across countries</td><td>Not cash and not spendable</td></tr>
+<tr><td>Price level index</td><td>How expensive is one country relative to another?</td><td>Quick country screening</td><td>Can hide category differences</td></tr>
+</tbody>
+</table>
+<p>Use exchange rate when money must cross a border. Use PPP when life will be lived inside the destination country. Many salary decisions need both. A worker abroad may spend most income locally but send money home, repay a loan in another currency, or save for education in a third country. The local part should be judged with PPP and a city budget. The transferred part should be judged with the market exchange rate, transfer fees, and tax rules.</p>
+<h3>A two-pocket method</h3>
+<p>Split the offer into two pockets. Pocket one is local living: rent, food, transport, utilities, school, healthcare, insurance, and daily spending. Pocket two is external money: remittance, foreign loan payment, imported purchases, and savings held for another country. PPP helps pocket one. Exchange rate helps pocket two. Mixing both pockets into one conversion creates false confidence.</p>
+<table>
+<thead><tr><th>Salary part</th><th>Conversion to use</th><th>Extra check</th></tr></thead>
+<tbody>
+<tr><td>Rent and groceries abroad</td><td>PPP plus city prices</td><td>Neighbourhood and commute</td></tr>
+<tr><td>Money sent home</td><td>Market exchange rate</td><td>Fees, tax, transfer limit</td></tr>
+<tr><td>Foreign university fees</td><td>Market exchange rate</td><td>Fee inflation and visa rules</td></tr>
+<tr><td>Local retirement saving</td><td>PPP plus local inflation</td><td>Pension and residency rules</td></tr>
+<tr><td>Imported laptop</td><td>Market price comparison</td><td>Warranty, tax, shipping</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="card">
+<h2>Salary Bands: The Same Lifestyle at Different Pay Levels</h2>
+<p>PPP conversion is linear. If the factor ratio stays fixed, doubling the source salary doubles the PPP equivalent. Real life is not fully linear because tax brackets, rent choices, school fees, and savings goals change with income. Still, salary bands help users see the scale quickly and avoid treating one example as universal.</p>
+<table>
+<thead><tr><th>Monthly source salary example</th><th>PPP equivalent if ratio is 0.05</th><th>PPP equivalent if ratio is 0.10</th><th>PPP equivalent if ratio is 0.20</th></tr></thead>
+<tbody>
+<tr><td>25,000</td><td>1,250</td><td>2,500</td><td>5,000</td></tr>
+<tr><td>50,000</td><td>2,500</td><td>5,000</td><td>10,000</td></tr>
+<tr><td>1,00,000</td><td>5,000</td><td>10,000</td><td>20,000</td></tr>
+<tr><td>2,00,000</td><td>10,000</td><td>20,000</td><td>40,000</td></tr>
+<tr><td>5,00,000</td><td>25,000</td><td>50,000</td><td>1,00,000</td></tr>
+</tbody>
+</table>
+<p>The ratio in this table means target factor divided by source factor. It is a teaching table, not a country quote. The calculator performs the same multiplication with live World Bank factors. When comparing offers, convert both monthly and yearly amounts. Some employers quote annual pay but pay monthly, some include bonus, and some exclude housing or transport allowances. A clean comparison needs the same period and the same pay components.</p>
+<h3>Reverse calculation for negotiation</h3>
+<p>Reverse calculation starts from the destination offer and asks what source-country salary would feel similar. Divide the destination amount by the target factor, then multiply by the source factor. This is useful when a recruiter gives a foreign number and you want to translate it back into familiar terms. It also helps set a minimum acceptable offer before negotiation begins.</p>
+<table>
+<thead><tr><th>Step</th><th>Action</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Write current monthly take-home pay</td><td>Gross pay can mislead when tax differs</td></tr>
+<tr><td>2</td><td>Convert current pay to destination PPP equivalent</td><td>Creates a lifestyle baseline</td></tr>
+<tr><td>3</td><td>Add city premium or discount</td><td>Capital cities often break national averages</td></tr>
+<tr><td>4</td><td>Add family and school differences</td><td>Household size changes the basket</td></tr>
+<tr><td>5</td><td>Add savings target in destination currency</td><td>Survival is not the same as progress</td></tr>
+<tr><td>6</td><td>Compare offer with the adjusted target</td><td>Shows gap before negotiation</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="card">
+<h2>Popular Country PPP Factor Chart</h2>
+<p>The chart below is drawn from the same World Bank API response used by the calculator. Longer bars mean more local currency units are needed for one international dollar. A longer bar does not automatically mean a country is poor or cheap for every person. Currency denomination matters: some currencies simply use larger units. Compare salary equivalents, not bar length alone.</p>
+<div id="pppChart" aria-label="PPP factor chart"></div>
+<p class="small">Chart values update when the API loads. If the API fails, fallback countries are charted.</p>
+</section>
+
+<section class="card">
+<h2>Popular Country Comparison Table</h2>
+<p>This table converts a sample monthly amount of 1,00,000 Indian rupees into PPP equivalents for popular destinations. It is a screening table, not a promise that the same lifestyle is available in every city. Use it to shortlist destinations, then check rent, tax, visa, healthcare, school, and savings in the actual city.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Destination</th><th>PPP factor</th><th>Factor year</th><th>₹1,00,000 PPP equivalent</th></tr></thead>
+<tbody id="popularTableBody"><tr><td colspan="4">Loading World Bank API...</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="card">
+<h2>City Adjustment: Where National PPP Can Fail</h2>
+<p>National PPP averages capital cities, small towns, rural areas, and different housing markets. Salary offers are usually tied to one city. A job in a financial capital with scarce housing can feel much tighter than the national factor suggests. A remote job from a smaller town can feel easier. The correction should focus on rent first because housing is usually the largest and least flexible cost.</p>
+<table>
+<thead><tr><th>City situation</th><th>PPP adjustment idea</th><th>Reason</th></tr></thead>
+<tbody>
+<tr><td>Capital or global finance centre</td><td>Add 15% to 40% to target</td><td>Rent, childcare, transport, and services are premium priced</td></tr>
+<tr><td>Large metro but not capital</td><td>Add 5% to 20%</td><td>Housing pressure is high but choices are wider</td></tr>
+<tr><td>Mid-size city</td><td>Use PPP target with small buffer</td><td>National average is closer to daily prices</td></tr>
+<tr><td>Small town or remote base</td><td>Subtract 0% to 15% only after rent check</td><td>Lower rent can help, but car and travel costs may rise</td></tr>
+<tr><td>Employer housing included</td><td>Value housing separately</td><td>Free housing changes the basket completely</td></tr>
+</tbody>
+</table>
+<p>Do not apply a city adjustment blindly. Search real listings for the home size you would accept, in areas with a commute you can tolerate. Add deposit, agency fee, utilities, parking, and furnishing cost. A cheap apartment far from work can create transport cost and time loss. A costly apartment near work can remove car ownership. PPP cannot see that trade-off; your budget must.</p>
+<h3>Rent share test</h3>
+<p>After PPP conversion, test rent share. If rent takes more than one-third of take-home pay, the offer needs caution unless housing is temporary, shared, subsidised, or savings are still strong. If rent is below one-quarter and other costs are controlled, the offer may be stronger than the PPP number suggests. Rent share is not a law. Families, single earners, and people supporting parents need different safety margins.</p>
+</section>
+
+<section class="card">
+<h2>Tax, Benefits, and Take-Home Pay</h2>
+<p>PPP should ideally compare take-home resources, not only gross salary. Two offers with the same gross pay can produce different monthly cash after income tax, social contributions, pension deductions, health premiums, and local charges. Benefits also matter: employer pension, health cover, paid leave, housing, transport, meals, education support, relocation, and annual flight tickets can change real value.</p>
+<table>
+<thead><tr><th>Component</th><th>Include in comparison?</th><th>How to treat it</th></tr></thead>
+<tbody>
+<tr><td>Base salary</td><td>Yes</td><td>Use monthly take-home estimate</td></tr>
+<tr><td>Fixed allowance</td><td>Yes</td><td>Add if paid every month</td></tr>
+<tr><td>Variable bonus</td><td>Carefully</td><td>Use conservative expected value, not maximum</td></tr>
+<tr><td>Employer pension</td><td>Yes, separately</td><td>Value long-term benefit, not monthly cash</td></tr>
+<tr><td>Health insurance</td><td>Yes</td><td>Compare coverage, deductible, family inclusion</td></tr>
+<tr><td>Relocation payment</td><td>One-time</td><td>Spread across first year only</td></tr>
+<tr><td>Stock options</td><td>Separately</td><td>Do not use uncertain equity to pay rent</td></tr>
+</tbody>
+</table>
+<p>A practical method is to calculate three numbers: monthly cash after tax, monthly benefit value, and one-time moving support. PPP conversion can be applied to monthly cash for lifestyle comparison. Benefits should be listed beside it because a pension contribution does not buy groceries today, even though it improves long-term security.</p>
+</section>
+
+<section class="card">
+<h2>Family Size Changes the Basket</h2>
+<p>A single person sharing a flat has a different basket from a family renting a two-bedroom home, paying school fees, and buying healthcare for dependants. PPP factors are built from average household consumption, not from your exact household. The larger the family and the more paid services it needs, the more important a custom budget becomes.</p>
+<ul>
+<li><strong>Single earner, single person:</strong> shared housing can make an offer work even below PPP equivalent.</li>
+<li><strong>Couple, one income:</strong> rent and healthcare need a larger buffer because one salary carries fixed costs.</li>
+<li><strong>Couple, two incomes:</strong> compare combined take-home pay and childcare cost, not one salary alone.</li>
+<li><strong>Children in public school:</strong> check language, admission area, transport, and after-school care.</li>
+<li><strong>Children in private school:</strong> school fees can erase a PPP advantage quickly.</li>
+<li><strong>Supporting parents:</strong> remittance belongs in the exchange-rate pocket, not only PPP.</li>
+</ul>
+<p>Household comparison should use total household income and total household cost. Comparing one foreign salary with one home salary is incomplete when a spouse must stop working, wait for a work permit, or restart a career at a lower level. Career interruption is a real economic cost even when the first-year budget balances.</p>
+</section>
+
+<section class="card">
+<h2>Savings Target: The Missing Salary Line</h2>
+<p>Many PPP comparisons stop at lifestyle equality. That is not enough. A move should usually improve at least one of these: savings, career growth, safety, education, work-life balance, residency path, or family quality of life. If the offer only matches current consumption and savings fall, the move may still be right for non-money reasons, but it should not be sold to yourself as a financial upgrade.</p>
+<table>
+<thead><tr><th>Goal</th><th>Monthly test</th><th>Warning sign</th></tr></thead>
+<tbody>
+<tr><td>Emergency fund</td><td>Save until 6 months of destination expenses are covered</td><td>Credit card use for normal months</td></tr>
+<tr><td>Home purchase</td><td>Separate deposit saving from rent money</td><td>Rent rises faster than saving</td></tr>
+<tr><td>Children education</td><td>Convert fees at market exchange rate if paid abroad</td><td>Fee currency differs from salary currency</td></tr>
+<tr><td>Retirement</td><td>Count pension plus personal saving</td><td>High salary but no pension access</td></tr>
+<tr><td>Debt repayment</td><td>Use exchange rate for foreign-currency debt</td><td>Currency fall increases payment burden</td></tr>
+</tbody>
+</table>
+<p>Set the savings target before negotiation. Example: lifestyle target 4,000, tax and benefits already handled, savings target 800, family buffer 300. The negotiation target becomes 5,100, not 4,000. This prevents a common mistake: accepting a salary that feels comfortable in month one but leaves no progress by month twelve.</p>
+</section>
+
+<section class="card">
+<h2>Remote Work and Freelance Pricing</h2>
+<p>Remote work breaks the old link between employer country and living country. A freelancer may live in a lower-cost city and sell services to clients in a higher-cost market. PPP can help explain value, but it should not force the freelancer to charge only local-cost prices. Pricing should reflect skill scarcity, client outcome, reliability, communication, time zone coverage, and market alternatives.</p>
+<p>For remote employees, PPP is useful when a company uses location-based pay bands. The fair question is not only whether pay matches local prices. It is also whether the role, output, and responsibility are equal. A location adjustment may be reasonable for housing and local services, but a deep cut can ignore global competition for the same skill.</p>
+<table>
+<thead><tr><th>Situation</th><th>PPP use</th><th>Better pricing anchor</th></tr></thead>
+<tbody>
+<tr><td>Freelancer with foreign clients</td><td>Check lifestyle sustainability</td><td>Client value and market rate</td></tr>
+<tr><td>Remote employee, local pay band</td><td>Compare living cost fairly</td><td>Role level and global talent market</td></tr>
+<tr><td>Digital nomad</td><td>Compare monthly burn rate</td><td>Visa, tax residency, insurance</td></tr>
+<tr><td>Agency outsourcing</td><td>Explain cost difference</td><td>Quality, speed, management overhead</td></tr>
+</tbody>
+</table>
+<p>Tax residency can change the answer more than PPP. Spending many days in another country may create tax duties, social contribution duties, or permanent establishment risk for an employer. PPP does not solve legal status. Remote workers should check visa permission to work, tax residence, payroll method, and health coverage before treating a location as cheap.</p>
+</section>
+
+<section class="card">
+<h2>Students and Early-Career Moves</h2>
+<p>Students often compare part-time wages across countries using exchange rates. PPP gives a better view of whether that wage covers rent, food, and transport near the university. However, student budgets are unusual: shared housing, student discounts, campus meals, limited work hours, and tuition in a separate currency. The tuition part must use market exchange rate because the university charges a fixed fee.</p>
+<p>Early-career workers should also value learning, mentorship, licence recognition, language skills, and future mobility. A slightly lower PPP salary in a strong labour market can be worth more over five years than a higher immediate salary in a narrow market. The opposite can also happen: high rent and weak savings can trap a young worker. PPP starts the calculation; career path completes it.</p>
+<ul>
+<li>Check whether the qualification is recognised in the destination.</li>
+<li>Estimate licence, exam, language, and document costs.</li>
+<li>Ask whether the visa allows job change after arrival.</li>
+<li>Compare rent near real workplaces, not only city averages.</li>
+<li>Keep an exit fund for return travel and job search.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>PPP, Inflation, and Time</h2>
+<p>PPP factors are annual and can lag fast price changes. Rent, energy, food, and currency markets can move before the next factor release. Inflation also differs by category. A country may have moderate overall inflation while rent rises sharply in the city where jobs are located. Salary review timing matters: an offer that works today can weaken if pay is fixed while housing costs jump.</p>
+<p>When comparing across years, do not mix old salary, new rent, and a different PPP factor without noting dates. Write the factor year beside the calculation. The calculator shows factor year in the result and API status. That small detail prevents false precision and makes later review easier.</p>
+<table>
+<thead><tr><th>Time issue</th><th>Risk</th><th>Control</th></tr></thead>
+<tbody>
+<tr><td>Annual PPP factor</td><td>Recent rent shock not captured</td><td>Check current listings</td></tr>
+<tr><td>Fixed salary contract</td><td>Inflation reduces buying power</td><td>Ask review cycle and indexation</td></tr>
+<tr><td>Currency swing</td><td>Remittance value changes</td><td>Stress test exchange rate by 10%</td></tr>
+<tr><td>Bonus delay</td><td>Monthly cash shortage</td><td>Budget on base pay first</td></tr>
+<tr><td>School fee rise</td><td>Family budget breaks</td><td>Ask fee history and sibling discount</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="card">
+<h2>Offer Scorecard</h2>
+<p>Use this scorecard after PPP conversion. Score each row from 1 to 5. A high salary cannot fully compensate for illegal work status, unsafe housing, no healthcare, or a job that blocks future mobility. The scorecard forces those issues into the open before signing.</p>
+<table>
+<thead><tr><th>Area</th><th>1 point</th><th>3 points</th><th>5 points</th></tr></thead>
+<tbody>
+<tr><td>PPP salary</td><td>Below lifestyle target</td><td>Near target</td><td>Above target with buffer</td></tr>
+<tr><td>Rent</td><td>Over 40% take-home</td><td>30% to 40%</td><td>Under 30%</td></tr>
+<tr><td>Savings</td><td>No monthly saving</td><td>Small saving</td><td>Goal saving achieved</td></tr>
+<tr><td>Healthcare</td><td>Unclear or costly</td><td>Basic cover</td><td>Family cover clear</td></tr>
+<tr><td>Visa freedom</td><td>Tied and fragile</td><td>Renewable</td><td>Job change possible</td></tr>
+<tr><td>Career growth</td><td>Dead end</td><td>Some learning</td><td>Strong next step</td></tr>
+<tr><td>Family life</td><td>Major sacrifice</td><td>Manageable</td><td>Better than current</td></tr>
+<tr><td>Exit option</td><td>No reserve</td><td>Partial reserve</td><td>Return fund ready</td></tr>
+</tbody>
+</table>
+<p>A total below 24 needs serious caution. A total from 24 to 31 may work with negotiation or a clear non-money reason. A total above 31 is stronger, but still check contract terms, notice period, probation, non-compete clauses, and who pays for visa, flights, housing deposit, and document legalisation.</p>
+</section>
+
+<section class="card">
+<h2>Common PPP Mistakes</h2>
+<ol>
+<li><strong>Using PPP for remittance:</strong> money sent home converts at market rate after fees.</li>
+<li><strong>Comparing gross salary only:</strong> tax and social contributions can change monthly cash.</li>
+<li><strong>Ignoring city rent:</strong> national average can hide capital-city housing pressure.</li>
+<li><strong>Counting maximum bonus:</strong> rent is due monthly, bonus may be yearly or uncertain.</li>
+<li><strong>Forgetting spouse income loss:</strong> household income may fall even if one salary rises.</li>
+<li><strong>Treating PPP as exact:</strong> it is an average basket, not your personal basket.</li>
+<li><strong>Using old factors:</strong> always note factor year and API update date.</li>
+<li><strong>Skipping healthcare:</strong> one uncovered medical event can erase salary advantage.</li>
+<li><strong>Ignoring school language:</strong> free school may still need tutoring or transport.</li>
+<li><strong>Confusing currency unit size:</strong> large numbers do not mean high buying power.</li>
+</ol>
+<p>The safest method is layered: PPP first, city budget second, tax and benefits third, savings and risk fourth, career and family judgement last. Each layer can change the decision. Skipping layers makes the first number look more certain than it is.</p>
+</section>
+
+<section class="card">
+<h2>Glossary</h2>
+<table>
+<thead><tr><th>Term</th><th>Simple meaning</th></tr></thead>
+<tbody>
+<tr><td>PPP factor</td><td>Local currency needed for one international dollar of household buying power</td></tr>
+<tr><td>International dollar</td><td>Common buying-power unit used for comparison</td></tr>
+<tr><td>Price level</td><td>How expensive a country basket is relative to another</td></tr>
+<tr><td>Tradable goods</td><td>Goods that can move across borders and face global competition</td></tr>
+<tr><td>Non-tradable services</td><td>Local services whose prices depend on local wages and rent</td></tr>
+<tr><td>Take-home pay</td><td>Cash received after tax and required deductions</td></tr>
+<tr><td>Rent share</td><td>Rent divided by take-home pay</td></tr>
+<tr><td>Reverse calculation</td><td>Translating foreign offer back into familiar home-country terms</td></tr>
+<tr><td>City premium</td><td>Extra target added for expensive job cities</td></tr>
+<tr><td>Savings target</td><td>Monthly amount that must remain after living costs</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="card">
+<h2>Frequently Asked Questions</h2>
+<h3>Is PPP salary the amount I will receive?</h3>
+<p>No. PPP equivalent is a comparison amount. Your employer pays the contract salary in destination currency. PPP only estimates what that salary may feel like compared with another country.</p>
+<h3>Should I negotiate using PPP?</h3>
+<p>Yes, as supporting logic. Present market salary data, role scope, city rent, tax, and savings target together. PPP alone may not convince an employer, but it explains why a nominal increase can still be a lifestyle cut.</p>
+<h3>Why does the calculator show factor year?</h3>
+<p>PPP data is annual. Showing the year prevents mixing current rent with old statistical factors and makes the calculation auditable.</p>
+<h3>Can PPP compare two cities in the same country?</h3>
+<p>Not directly with national World Bank factors. For same-country city moves, use rent, transport, school, tax, and local price data for each city.</p>
+<h3>Does a lower PPP factor mean richer country?</h3>
+<p>Not by itself. Factor size depends on currency denomination and price level. Compare salary equivalents and budgets, not factor size alone.</p>
+<h3>What if my destination country is missing?</h3>
+<p>The API may not publish a current factor for every territory. Use the closest available country only for rough screening, then build a city budget from real prices.</p>
+<h3>How often should I recheck?</h3>
+<p>Recheck before signing, before renewal, after a major rent change, after tax changes, and when family size changes. Annual factor updates are enough for normal screening.</p>
+<h3>Is PPP useful for business pricing?</h3>
+<p>Yes, for rough market screening. It can indicate whether a price feels high or low locally. Final pricing still needs competitor prices, taxes, payment costs, support cost, and willingness to pay.</p>
+<h3>Can PPP decide migration?</h3>
+<p>No. Migration also depends on visa rights, safety, language, healthcare, family, career, discrimination risk, political stability, and personal goals. PPP is one financial lens.</p>
+<h3>What is the best next step after calculation?</h3>
+<p>Build a one-month destination budget with real rent listings, tax estimate, food, transport, insurance, school, debt, remittance, and savings. Compare that budget with take-home pay.</p>
+</section>
+
+<section class="card">
+<h2>Final Decision Rule</h2>
+<p>Accept the financial side of an offer only when four tests pass. First, PPP equivalent is at or above your current lifestyle baseline, or a clear non-money benefit explains the gap. Second, real city rent leaves enough monthly cash. Third, tax, healthcare, school, debt, and remittance are included with the correct conversion method. Fourth, savings and exit reserve still move in the right direction. If one test fails, negotiate, delay, or reject with full information rather than hope.</p>
+<p>PPP is powerful because it translates money into lived experience. Its limit is that lived experience is personal. Use the calculator to remove currency illusion, then use your own budget to decide.</p>
+</section>
+<section class="card">
+<h2>Data Quality, Method, and Responsible Use</h2>
+<p>Good PPP use begins with source discipline. The calculator uses the World Bank API indicator PA.NUS.PRVT.PP because salary comparison is mainly about household consumption, not total national output. A GDP PPP factor includes investment, government spending, exports, and other parts of the economy that may not match a worker's monthly basket. Household consumption PPP is closer to rent, food, transport, health, education, communication, clothing, and daily services. That choice matters when the question is personal salary rather than national economic size.</p>
+<p>The API response also needs cleaning. World Bank country lists include regional aggregates such as income groups and geographic regions. Those rows are useful for macroeconomics, but they are not destinations where a person accepts a job. The calculator filters the indicator rows against real country metadata, removes missing values, sorts countries by name, and keeps the factor year visible. Popular destinations appear first in the dropdown because most salary questions involve a limited set of countries, while the full list remains searchable for less common moves.</p>
+<p>Currency labels require care. PPP factors are in local currency units, but the API factor alone does not provide a friendly currency symbol for every country. The calculator maps major destination currencies and falls back to a plain amount where a symbol is not mapped. This avoids inventing a symbol or using the wrong one. Users should still confirm the contract currency, because some employers pay in a foreign currency, some pay partly in local currency, and some allowances are reimbursed rather than paid as cash.</p>
+<p>Responsible use also means showing uncertainty. A PPP result should be read as approximately, not exactly. Small differences, such as two or three percent, are inside the noise created by city choice, housing type, diet, transport mode, school choice, and healthcare use. Large differences are more meaningful. If an offer is twenty percent below the adjusted PPP target, the gap deserves negotiation or rejection. If it is two percent below but offers better career growth, safer residency, or lower rent than expected, the full decision may still be positive.</p>
+<p>Finally, keep a record of assumptions. Save the source salary, destination offer, factor year, city, rent estimate, tax estimate, family size, savings target, and exchange rate used for remittance. When the employer revises the offer or rent changes, update one assumption at a time. This turns PPP from a one-time curiosity into a decision worksheet. The goal is not to win an argument with a single number. The goal is to understand what daily life the salary can support, what risks remain, and what improvement would make the move clearly worthwhile.</p>
+</section>
+
+<!-- PPP-INFO-END -->
 </main>
 
 <script>
@@ -162,6 +466,22 @@ function calculate(){
   const intlDollars=value/from.ppp;
   result.innerHTML='<div>PPP equivalent in '+to.name+':</div><strong>'+money(to,equivalent)+'</strong><div class="small">'+money(from,value)+' in '+from.name+' per '+period.value+' ≈ '+intlDollars.toLocaleString('en-IN',{maximumFractionDigits:0})+' international dollars. Formula: '+value.toLocaleString('en-IN')+' ÷ '+from.ppp+' × '+to.ppp+'. PPP factor year: '+from.year+' / '+to.year+'.</div>';
 }
+function renderInfoData(){
+  const chart=document.getElementById('pppChart');
+  const body=document.getElementById('popularTableBody');
+  const popular=popularCodes.map(code=>countries.find(country=>country.code===code)).filter(Boolean);
+  const india=countries.find(country=>country.code==='IN');
+  if(chart){
+    const max=Math.max(...popular.map(country=>country.ppp));
+    chart.innerHTML=popular.map(country=>'<div class="chart-row"><div class="chart-label">'+country.name+'</div><div class="chart-track"><div class="chart-bar" style="width:'+Math.max(3,(country.ppp/max*100))+'%"></div></div><div class="chart-value">'+country.ppp.toFixed(3)+'</div></div>').join('');
+  }
+  if(body && india){
+    body.innerHTML=popular.filter(country=>country.code!=='IN').map(country=>{
+      const equivalent=100000/india.ppp*country.ppp;
+      return '<tr><td>'+country.name+'</td><td>'+country.ppp.toFixed(6)+'</td><td>'+country.year+'</td><td>'+money(country,equivalent)+'</td></tr>';
+    }).join('');
+  }
+}
 async function loadWorldBankApi(){
   const indicatorUrl='https://api.worldbank.org/v2/country/all/indicator/PA.NUS.PRVT.PP?format=json&per_page=20000&mrv=1';
   const countryUrl='https://api.worldbank.org/v2/country/all?format=json&per_page=20000';
@@ -190,8 +510,10 @@ async function loadWorldBankApi(){
     const updated=indicatorData[0].lastupdated || 'latest available';
     apiStatus.textContent='World Bank API connected: '+countries.length+' countries loaded. PPP factor year: '+years+'. API last updated: '+updated+'.';
     calculate();
+    renderInfoData();
   }catch(error){
     apiStatus.textContent='World Bank API could not load right now. Showing selected-country fallback PPP factors.';
+    renderInfoData();
   }
 }
 fill(fromCountry,'IN');
