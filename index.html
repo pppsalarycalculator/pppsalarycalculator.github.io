@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPP Calculator – Purchasing Power Parity Salary Converter</title>
+<meta name="description" content="Convert salary between countries using purchasing power parity (PPP), not only market exchange rate.">
+<style>
+:root{--blue:#0b5fff;--navy:#071b3a;--bg:#eef4ff;--card:#fff;--text:#10233f;--muted:#5b6b82;--border:#d7e3f5}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#dbeafe,var(--bg));color:var(--text)}
+main{max-width:920px;margin:0 auto;padding:28px 16px 48px}
+.hero{background:linear-gradient(135deg,var(--navy),#123a7d);color:#fff;border-radius:24px;padding:30px 24px;box-shadow:0 18px 45px rgba(7,27,58,.22)}
+.hero h1{margin:0 0 10px;font-size:clamp(30px,6vw,52px);line-height:1.05}.hero p{margin:0;color:#dbeafe;font-size:18px;line-height:1.55}
+.card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:24px;margin-top:20px;box-shadow:0 12px 32px rgba(16,35,63,.08)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{font-weight:700;display:block;margin-bottom:8px}
+select,input{width:100%;padding:14px;border:1px solid var(--border);border-radius:14px;font-size:17px;background:#fff;color:var(--text)}
+button{width:100%;margin-top:18px;padding:16px;border:0;border-radius:16px;background:var(--blue);color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+.result{background:#eff6ff;border:1px solid #bfdbfe;border-radius:18px;padding:20px;margin-top:20px}.result strong{font-size:30px;color:var(--navy)}
+.small{color:var(--muted);line-height:1.6}.formula{background:#f8fafc;border:1px dashed #93c5fd;border-radius:16px;padding:16px;font-weight:700}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.hero,.card{padding:20px}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<h1>PPP Calculator</h1>
+<p>Convert salary between countries using purchasing power parity. Exchange rate only changes currency. PPP estimates what money can buy locally.</p>
+</section>
+
+<section class="card" aria-label="PPP salary calculator">
+<div class="grid">
+<div>
+<label for="fromCountry">From country</label>
+<select id="fromCountry"></select>
+</div>
+<div>
+<label for="toCountry">To country</label>
+<select id="toCountry"></select>
+</div>
+<div>
+<label for="amount">Salary / amount</label>
+<input id="amount" type="number" min="0" step="any" value="100000">
+</div>
+<div>
+<label for="period">Period</label>
+<select id="period">
+<option value="month">Monthly</option>
+<option value="year">Yearly</option>
+</select>
+</div>
+</div>
+<button id="calculate" type="button">Calculate PPP Equivalent</button>
+<div class="result" id="result" aria-live="polite"></div>
+<p class="small">Decision rule: if the foreign offer is below the PPP equivalent, it may feel like a pay cut after local living costs. Rent, tax, city, savings goal and family expenses can change the real answer.</p>
+</section>
+
+<section class="card">
+<h2>How it works</h2>
+<p class="formula">PPP equivalent = amount ÷ source country PPP factor × target country PPP factor</p>
+<p class="small">Example: ₹1,00,000 in India ÷ 19.8389 × 1 = about $5,041 in the United States by PPP. This does not mean the market exchange value is $5,041. It means the local buying power is roughly similar at national-average prices.</p>
+<h2>Source and limitation</h2>
+<p class="small">Factors used in this demo are World Bank 2025 private-consumption PPP conversion factors for selected countries. PPP is a national average. London is not equal to a small UK town, and Mumbai is not equal to Buldhana. Always check rent, tax, health cost, school fees and savings before accepting a foreign offer.</p>
+<p class="small">Education only. Not financial advice.</p>
+</section>
+</main>
+
+<script>
+const countries = [
+  {name:'India', currency:'INR', symbol:'₹', ppp:19.8389},
+  {name:'United States', currency:'USD', symbol:'$', ppp:1},
+  {name:'United Kingdom', currency:'GBP', symbol:'£', ppp:0.701529},
+  {name:'France', currency:'EUR', symbol:'€', ppp:0.732501},
+  {name:'Spain', currency:'EUR', symbol:'€', ppp:0.607856},
+  {name:'Luxembourg', currency:'EUR', symbol:'€', ppp:0.873002},
+  {name:'United Arab Emirates', currency:'AED', symbol:'AED ', ppp:2.526987}
+];
+const fromCountry=document.getElementById('fromCountry');
+const toCountry=document.getElementById('toCountry');
+const amount=document.getElementById('amount');
+const period=document.getElementById('period');
+const result=document.getElementById('result');
+function fill(select, selected){
+  countries.forEach((country,index)=>{
+    const option=document.createElement('option');
+    option.value=index;
+    option.textContent=country.name+' ('+country.currency+')';
+    if(index===selected) option.selected=true;
+    select.appendChild(option);
+  });
+}
+fill(fromCountry,0);
+fill(toCountry,1);
+function money(country,value){
+  return country.symbol + value.toLocaleString('en-IN',{maximumFractionDigits:0});
+}
+function calculate(){
+  const from=countries[Number(fromCountry.value)];
+  const to=countries[Number(toCountry.value)];
+  const value=Number(amount.value);
+  if(!Number.isFinite(value)||value<0){
+    result.innerHTML='Please enter a valid amount.';
+    return;
+  }
+  const equivalent=value/from.ppp*to.ppp;
+  const intlDollars=value/from.ppp;
+  result.innerHTML='<div>PPP equivalent in '+to.name+':</div><strong>'+money(to,equivalent)+'</strong><div class="small">'+money(from,value)+' in '+from.name+' per '+period.value+' ≈ '+intlDollars.toLocaleString('en-IN',{maximumFractionDigits:0})+' international dollars. Formula: '+value.toLocaleString('en-IN')+' ÷ '+from.ppp+' × '+to.ppp+'.</div>';
+}
+document.getElementById('calculate').addEventListener('click',calculate);
+[fromCountry,toCountry,amount,period].forEach(el=>el.addEventListener('input',calculate));
+calculate();
+</script>
+</body>
+</html>
