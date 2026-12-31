@@ -14,6 +14,10 @@ main{max-width:920px;margin:0 auto;padding:28px 16px 48px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:24px;margin-top:20px;box-shadow:0 12px 32px rgba(16,35,63,.08)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{font-weight:700;display:block;margin-bottom:8px}
 select,input{width:100%;padding:14px;border:1px solid var(--border);border-radius:14px;font-size:17px;background:#fff;color:var(--text)}
+.dropdown{position:relative}.dropdown input{padding-right:44px}.dropdown:after{content:"▾";position:absolute;right:16px;top:13px;font-size:20px;color:var(--navy);pointer-events:none}
+.dropdown-list{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);max-height:320px;overflow:auto;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 18px 45px rgba(7,27,58,.18);padding:6px}
+.dropdown-option{width:100%;margin:0;padding:12px;border:0;border-radius:12px;background:#fff;color:var(--text);font-size:16px;font-weight:600;text-align:left;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.dropdown-option:hover,.dropdown-option.active{background:#eff6ff}.dropdown-option span{color:var(--muted);font-weight:700}.dropdown-empty{padding:14px;color:var(--muted)}
 button{width:100%;margin-top:18px;padding:16px;border:0;border-radius:16px;background:var(--blue);color:#fff;font-size:18px;font-weight:800;cursor:pointer}
 .result{background:#eff6ff;border:1px solid #bfdbfe;border-radius:18px;padding:20px;margin-top:20px}.result strong{font-size:30px;color:var(--navy)}
 .small{color:var(--muted);line-height:1.6}.formula{background:#f8fafc;border:1px dashed #93c5fd;border-radius:16px;padding:16px;font-weight:700}
@@ -31,11 +35,11 @@ button{width:100%;margin-top:18px;padding:16px;border:0;border-radius:16px;backg
 <div class="grid">
 <div>
 <label for="fromCountry">From country</label>
-<select id="fromCountry"></select>
+<div class="dropdown"><input id="fromCountry" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="fromCountryList" placeholder="Search country"><div class="dropdown-list" id="fromCountryList" role="listbox" hidden></div></div>
 </div>
 <div>
 <label for="toCountry">To country</label>
-<select id="toCountry"></select>
+<div class="dropdown"><input id="toCountry" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="toCountryList" placeholder="Search country"><div class="dropdown-list" id="toCountryList" role="listbox" hidden></div></div>
 </div>
 <div>
 <label for="amount">Salary / amount</label>
@@ -85,18 +89,62 @@ const amount=document.getElementById('amount');
 const period=document.getElementById('period');
 const result=document.getElementById('result');
 const apiStatus=document.getElementById('apiStatus');
-function fill(select, selectedCode){
-  select.innerHTML='';
-  countries.forEach(country=>{
-    const option=document.createElement('option');
-    option.value=country.code;
-    option.textContent=country.name+(country.currency ? ' ('+country.currency+')' : '');
-    if(country.code===selectedCode) option.selected=true;
-    select.appendChild(option);
-  });
+const popularCodes=['IN','US','GB','AE','CA','AU','DE','SG','FR','ES'];
+function countryLabel(country){return country.name+(country.currency ? ' ('+country.currency+')' : '');}
+function setCountry(input, code){
+  const country=countries.find(item=>item.code===code) || countries[0];
+  input.dataset.code=country.code;
+  input.value=countryLabel(country);
 }
-function selected(select){
-  return countries.find(country=>country.code===select.value) || countries[0];
+function fill(input, selectedCode){setCountry(input,selectedCode);}
+function selected(input){
+  return countries.find(country=>country.code===input.dataset.code) || countries[0];
+}
+function rankedCountries(query){
+  const q=query.trim().toLowerCase();
+  const popular=popularCodes.map(code=>countries.find(country=>country.code===code)).filter(Boolean);
+  if(!q) return [...popular,...countries.filter(country=>!popularCodes.includes(country.code))];
+  return countries.filter(country=>(country.name+' '+country.code+' '+country.currency).toLowerCase().includes(q))
+    .sort((a,b)=>{
+      const score=country=>country.name.toLowerCase().startsWith(q)?0:country.code.toLowerCase()===q?1:2;
+      return score(a)-score(b) || a.name.localeCompare(b.name);
+    });
+}
+function setupDropdown(input,list){
+  let activeIndex=-1;
+  function close(){list.hidden=true;input.setAttribute('aria-expanded','false');activeIndex=-1;}
+  function open(query=''){
+    const matches=rankedCountries(query).slice(0,80);
+    list.innerHTML=matches.length ? '' : '<div class="dropdown-empty">No country found</div>';
+    matches.forEach(country=>{
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='dropdown-option'+(country.code===input.dataset.code?' active':'');
+      button.setAttribute('role','option');
+      button.innerHTML='<span style="color:inherit;font-weight:600">'+country.name+'</span><span>'+(country.currency || country.code)+'</span>';
+      button.addEventListener('mousedown',event=>{event.preventDefault();setCountry(input,country.code);close();calculate();});
+      list.appendChild(button);
+    });
+    list.hidden=false;
+    input.setAttribute('aria-expanded','true');
+  }
+  input.addEventListener('focus',()=>{input.select();open('');});
+  input.addEventListener('input',()=>open(input.value));
+  input.addEventListener('keydown',event=>{
+    const options=[...list.querySelectorAll('.dropdown-option')];
+    if(event.key==='Escape') close();
+    if(event.key==='ArrowDown' || event.key==='ArrowUp'){
+      event.preventDefault();
+      if(list.hidden) open(input.value);
+      activeIndex=event.key==='ArrowDown' ? Math.min(activeIndex+1,options.length-1) : Math.max(activeIndex-1,0);
+      options.forEach((option,index)=>option.classList.toggle('active',index===activeIndex));
+      if(options[activeIndex]) options[activeIndex].scrollIntoView({block:'nearest'});
+    }
+    if(event.key==='Enter' && activeIndex>=0 && options[activeIndex]){
+      event.preventDefault();options[activeIndex].dispatchEvent(new Event('mousedown'));
+    }
+  });
+  input.addEventListener('blur',()=>setTimeout(()=>{setCountry(input,input.dataset.code);close();},120));
 }
 function money(country,value){
   const prefix=country.symbol || (country.currency ? country.currency+' ' : '');
@@ -133,8 +181,8 @@ async function loadWorldBankApi(){
       .filter(country=>Number.isFinite(country.ppp) && country.ppp>0)
       .sort((a,b)=>a.name.localeCompare(b.name));
     if(apiCountries.length<50) throw new Error('World Bank API returned too few countries');
-    const fromCode=fromCountry.value || 'IN';
-    const toCode=toCountry.value || 'US';
+    const fromCode=fromCountry.dataset.code || 'IN';
+    const toCode=toCountry.dataset.code || 'US';
     countries=apiCountries;
     fill(fromCountry,fromCode);
     fill(toCountry,toCode);
@@ -149,7 +197,9 @@ async function loadWorldBankApi(){
 fill(fromCountry,'IN');
 fill(toCountry,'US');
 document.getElementById('calculate').addEventListener('click',calculate);
-[fromCountry,toCountry,amount,period].forEach(el=>el.addEventListener('input',calculate));
+[amount,period].forEach(el=>el.addEventListener('input',calculate));
+setupDropdown(fromCountry,document.getElementById('fromCountryList'));
+setupDropdown(toCountry,document.getElementById('toCountryList'));
 calculate();
 loadWorldBankApi();
 </script>
