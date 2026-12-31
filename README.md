@@ -4,7 +4,7 @@ Original purchasing power parity salary converter built for learning and public 
 
 ## What it does
 
-Convert salary or amount between selected countries using PPP conversion factors, not only market exchange rate.
+Convert salary or amount between countries using PPP conversion factors from the World Bank API, not only market exchange rate.
 
 Formula:
 
@@ -18,19 +18,21 @@ Example:
 ₹1,00,000 India / 19.8389 * 1 = about $5,041 United States PPP equivalent
 ```
 
-## Countries included
+## World Bank API
 
-- India
-- United States
-- United Kingdom
-- France
-- Spain
-- Luxembourg
-- United Arab Emirates
+The page loads the latest available PPP factors from the World Bank API:
+
+```text
+https://api.worldbank.org/v2/country/all/indicator/PA.NUS.PRVT.PP?format=json&per_page=20000&mrv=1
+```
+
+Indicator: `PA.NUS.PRVT.PP` — PPP conversion factor, households and NPISHs final consumption expenditure (LCU per international $).
+
+If the API is unavailable, selected-country fallback factors are used.
 
 ## Source
 
-World Bank 2025 private-consumption PPP conversion factors for selected countries.
+World Bank API, indicator `PA.NUS.PRVT.PP`.
 
 ## Limitation
 

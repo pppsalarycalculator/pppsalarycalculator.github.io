@@ -51,6 +51,7 @@ button{width:100%;margin-top:18px;padding:16px;border:0;border-radius:16px;backg
 </div>
 <button id="calculate" type="button">Calculate PPP Equivalent</button>
 <div class="result" id="result" aria-live="polite"></div>
+<p class="small" id="apiStatus">Loading latest PPP factors from World Bank API...</p>
 <p class="small">Decision rule: if the foreign offer is below the PPP equivalent, it may feel like a pay cut after local living costs. Rent, tax, city, savings goal and family expenses can change the real answer.</p>
 </section>
 
@@ -59,55 +60,98 @@ button{width:100%;margin-top:18px;padding:16px;border:0;border-radius:16px;backg
 <p class="formula">PPP equivalent = amount ÷ source country PPP factor × target country PPP factor</p>
 <p class="small">Example: ₹1,00,000 in India ÷ 19.8389 × 1 = about $5,041 in the United States by PPP. This does not mean the market exchange value is $5,041. It means the local buying power is roughly similar at national-average prices.</p>
 <h2>Source and limitation</h2>
-<p class="small">Factors used in this demo are World Bank 2025 private-consumption PPP conversion factors for selected countries. PPP is a national average. London is not equal to a small UK town, and Mumbai is not equal to Buldhana. Always check rent, tax, health cost, school fees and savings before accepting a foreign offer.</p>
+<p class="small">Factors load from the World Bank API indicator PA.NUS.PRVT.PP, PPP conversion factor for household final consumption. If the API is unavailable, selected-country fallback factors are used. PPP is a national average. London is not equal to a small UK town, and Mumbai is not equal to Buldhana. Always check rent, tax, health cost, school fees and savings before accepting a foreign offer.</p>
 <p class="small">Education only. Not financial advice.</p>
 </section>
 </main>
 
 <script>
-const countries = [
-  {name:'India', currency:'INR', symbol:'₹', ppp:19.8389},
-  {name:'United States', currency:'USD', symbol:'$', ppp:1},
-  {name:'United Kingdom', currency:'GBP', symbol:'£', ppp:0.701529},
-  {name:'France', currency:'EUR', symbol:'€', ppp:0.732501},
-  {name:'Spain', currency:'EUR', symbol:'€', ppp:0.607856},
-  {name:'Luxembourg', currency:'EUR', symbol:'€', ppp:0.873002},
-  {name:'United Arab Emirates', currency:'AED', symbol:'AED ', ppp:2.526987}
+const fallbackCountries = [
+  {code:'IN', name:'India', currency:'INR', symbol:'₹', ppp:19.8389, year:'2025'},
+  {code:'US', name:'United States', currency:'USD', symbol:'$', ppp:1, year:'2025'},
+  {code:'GB', name:'United Kingdom', currency:'GBP', symbol:'£', ppp:0.701529, year:'2025'},
+  {code:'FR', name:'France', currency:'EUR', symbol:'€', ppp:0.732501, year:'2025'},
+  {code:'ES', name:'Spain', currency:'EUR', symbol:'€', ppp:0.607856, year:'2025'},
+  {code:'LU', name:'Luxembourg', currency:'EUR', symbol:'€', ppp:0.873002, year:'2025'},
+  {code:'AE', name:'United Arab Emirates', currency:'AED', symbol:'AED ', ppp:2.526987, year:'2025'}
 ];
+const currencies = {
+  IN:['INR','₹'],US:['USD','$'],GB:['GBP','£'],AE:['AED','AED '],CA:['CAD','CA$'],AU:['AUD','A$'],DE:['EUR','€'],FR:['EUR','€'],ES:['EUR','€'],IT:['EUR','€'],NL:['EUR','€'],IE:['EUR','€'],LU:['EUR','€'],SG:['SGD','S$'],JP:['JPY','¥'],CN:['CNY','¥'],HK:['HKD','HK$'],NZ:['NZD','NZ$'],CH:['CHF','CHF '],SE:['SEK','kr '],NO:['NOK','kr '],DK:['DKK','kr '],PL:['PLN','zł '],BR:['BRL','R$'],MX:['MXN','MX$'],ZA:['ZAR','R '],KR:['KRW','₩'],ID:['IDR','Rp '],MY:['MYR','RM '],TH:['THB','฿'],PH:['PHP','₱'],VN:['VND','₫'],PK:['PKR','Rs '],BD:['BDT','৳'],LK:['LKR','Rs '],NP:['NPR','Rs '],SA:['SAR','SAR '],QA:['QAR','QAR '],KW:['KWD','KWD '],OM:['OMR','OMR '],BH:['BHD','BHD '],TR:['TRY','₺'],RU:['RUB','₽'],UA:['UAH','₴'],EG:['EGP','E£'],NG:['NGN','₦'],KE:['KES','KSh '],AR:['ARS','AR$'],CL:['CLP','CL$'],CO:['COP','CO$'],PE:['PEN','S/ ']
+};
+let countries = [...fallbackCountries];
 const fromCountry=document.getElementById('fromCountry');
 const toCountry=document.getElementById('toCountry');
 const amount=document.getElementById('amount');
 const period=document.getElementById('period');
 const result=document.getElementById('result');
-function fill(select, selected){
-  countries.forEach((country,index)=>{
+const apiStatus=document.getElementById('apiStatus');
+function fill(select, selectedCode){
+  select.innerHTML='';
+  countries.forEach(country=>{
     const option=document.createElement('option');
-    option.value=index;
-    option.textContent=country.name+' ('+country.currency+')';
-    if(index===selected) option.selected=true;
+    option.value=country.code;
+    option.textContent=country.name+(country.currency ? ' ('+country.currency+')' : '');
+    if(country.code===selectedCode) option.selected=true;
     select.appendChild(option);
   });
 }
-fill(fromCountry,0);
-fill(toCountry,1);
+function selected(select){
+  return countries.find(country=>country.code===select.value) || countries[0];
+}
 function money(country,value){
-  return country.symbol + value.toLocaleString('en-IN',{maximumFractionDigits:0});
+  const prefix=country.symbol || (country.currency ? country.currency+' ' : '');
+  return prefix + value.toLocaleString('en-IN',{maximumFractionDigits:0});
 }
 function calculate(){
-  const from=countries[Number(fromCountry.value)];
-  const to=countries[Number(toCountry.value)];
+  const from=selected(fromCountry);
+  const to=selected(toCountry);
   const value=Number(amount.value);
-  if(!Number.isFinite(value)||value<0){
+  if(!from || !to || !Number.isFinite(value) || value<0){
     result.innerHTML='Please enter a valid amount.';
     return;
   }
   const equivalent=value/from.ppp*to.ppp;
   const intlDollars=value/from.ppp;
-  result.innerHTML='<div>PPP equivalent in '+to.name+':</div><strong>'+money(to,equivalent)+'</strong><div class="small">'+money(from,value)+' in '+from.name+' per '+period.value+' ≈ '+intlDollars.toLocaleString('en-IN',{maximumFractionDigits:0})+' international dollars. Formula: '+value.toLocaleString('en-IN')+' ÷ '+from.ppp+' × '+to.ppp+'.</div>';
+  result.innerHTML='<div>PPP equivalent in '+to.name+':</div><strong>'+money(to,equivalent)+'</strong><div class="small">'+money(from,value)+' in '+from.name+' per '+period.value+' ≈ '+intlDollars.toLocaleString('en-IN',{maximumFractionDigits:0})+' international dollars. Formula: '+value.toLocaleString('en-IN')+' ÷ '+from.ppp+' × '+to.ppp+'. PPP factor year: '+from.year+' / '+to.year+'.</div>';
 }
+async function loadWorldBankApi(){
+  const indicatorUrl='https://api.worldbank.org/v2/country/all/indicator/PA.NUS.PRVT.PP?format=json&per_page=20000&mrv=1';
+  const countryUrl='https://api.worldbank.org/v2/country/all?format=json&per_page=20000';
+  try{
+    const [indicatorResponse,countryResponse]=await Promise.all([fetch(indicatorUrl),fetch(countryUrl)]);
+    if(!indicatorResponse.ok || !countryResponse.ok) throw new Error('World Bank API request failed');
+    const indicatorData=await indicatorResponse.json();
+    const countryData=await countryResponse.json();
+    const realCountries=new Set(countryData[1].filter(country=>country.region && country.region.id!=='NA').map(country=>country.id));
+    const apiCountries=indicatorData[1]
+      .filter(row=>row.value!==null && realCountries.has(row.countryiso3code))
+      .map(row=>{
+        const code=row.country.id;
+        const currency=currencies[code] || ['',''];
+        return {code:code,name:row.country.value,currency:currency[0],symbol:currency[1],ppp:Number(row.value),year:row.date};
+      })
+      .filter(country=>Number.isFinite(country.ppp) && country.ppp>0)
+      .sort((a,b)=>a.name.localeCompare(b.name));
+    if(apiCountries.length<50) throw new Error('World Bank API returned too few countries');
+    const fromCode=fromCountry.value || 'IN';
+    const toCode=toCountry.value || 'US';
+    countries=apiCountries;
+    fill(fromCountry,fromCode);
+    fill(toCountry,toCode);
+    const years=[...new Set(countries.map(country=>country.year))].sort().join(', ');
+    const updated=indicatorData[0].lastupdated || 'latest available';
+    apiStatus.textContent='World Bank API connected: '+countries.length+' countries loaded. PPP factor year: '+years+'. API last updated: '+updated+'.';
+    calculate();
+  }catch(error){
+    apiStatus.textContent='World Bank API could not load right now. Showing selected-country fallback PPP factors.';
+  }
+}
+fill(fromCountry,'IN');
+fill(toCountry,'US');
 document.getElementById('calculate').addEventListener('click',calculate);
 [fromCountry,toCountry,amount,period].forEach(el=>el.addEventListener('input',calculate));
 calculate();
+loadWorldBankApi();
 </script>
 </body>
 </html>
